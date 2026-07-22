@@ -1,0 +1,457 @@
+/* Geist — Vercel's typeface. Sans for everything, Mono for figures: every
+   number in this product is money, a count, or a date, and proportional digits
+   make a column of pesos jitter as the values change. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* -------------------------------------------------------------------
+       Neutrals — the Geist gray ramp.
+
+       The page is #fafafa and surfaces are #ffffff, so a card separates from
+       the page by a one-step lightness change plus a hairline border. That is
+       the whole elevation model: no shadow does the work of a border here.
+       ------------------------------------------------------------------- */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96%;
+    /* #666 on the #fafafa page = 5.6:1. Secondary text is the most-abused
+       token in a gray-on-gray system; this one clears AA on every surface we
+       actually put it on. */
+    --muted-foreground: 0 0% 40%;
+
+    --border: 0 0% 92%;
+    /* Inputs carry a stronger border than panels — a field has to look
+       enterable, and the panel hairline is too faint to read as an edge. */
+    --input: 0 0% 87%;
+
+    /* Primary is ink, not a brand colour. The module hue lives in the accent
+       tokens below; a primary button is near-black in light and near-white in
+       dark, so "the important button" never competes with "which system am I
+       in". */
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 358 75% 59%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Focus is the one place a fixed blue survives: it must be recognisable as
+       "you are focused here" in every module, so it cannot ride the module hue
+       (an amber ring on an amber chip is not a ring). */
+    --ring: 212 100% 45%;
+
+    --radius: 0.5rem;
+
+    /* Semantic status — green/amber/red keep meaning status, never identity.
+       Each has three jobs and therefore three values:
+         --x            the solid colour (dots, bars, filled chips)
+         --x-muted      the tint it sits on
+         --x-ink        the colour of TEXT on that tint
+
+       The third one is not padding. Amber is intrinsically bright: the solid
+       --late at 45% lightness measures ~2.5:1 on its own tint, so a "Not
+       subscribed" pill drawn in it was failing AA outright. Text gets its own,
+       darker value; the dot beside it keeps the vivid one. */
+    --present: 152 55% 38%;
+    --present-foreground: 0 0% 100%;
+    --present-muted: 152 45% 94%;
+    --present-ink: 152 65% 25%;
+
+    --absent: 358 70% 54%;
+    --absent-foreground: 0 0% 100%;
+    --absent-muted: 358 70% 96%;
+    --absent-ink: 358 70% 40%;
+
+    --late: 35 92% 48%;
+    --late-foreground: 0 0% 100%;
+    --late-muted: 38 90% 95%;
+    --late-ink: 30 90% 30%;
+
+    /* ---------------------------------------------------------------------
+       Module identity.
+
+       A component sets only --accent-h / --accent-s (from the registry); every
+       shade below is derived here, so the same hue can resolve differently in
+       light and dark. Defaults are the brand navy, which is what non-module
+       screens (Settings) get.
+
+       The hue no longer paints large surfaces — no gradient band, no filled
+       primary button. It survives as *signal*: the icon chip, the rail on the
+       active nav row, the eyebrow. That is the whole point of a near-monochrome
+       system — when only one thing is coloured, the colour means something.
+       --------------------------------------------------------------------- */
+    --accent-h: 224;
+    --accent-s: 62%;
+
+    /* Chips, rails, and icon glyphs sitting on a tint of themselves. */
+    --accent-l: 46%;
+
+    /* Accent text sitting directly on a page/card surface. It needs its own
+       lightness: --accent-l is tuned for a glyph on a tint, and at that value
+       amber reads 2.29:1 on white. 30% clears AA for the worst hue (5.08:1). */
+    --accent-ink-l: 30%;
+  }
+
+  .dark {
+    /* Same hues, taken up: on a near-black surface the light-mode lightnesses
+       turn muddy (deep amber reads as olive). */
+    --accent-l: 62%;
+    --accent-ink-l: 66%;
+
+    /* True black page, #0a0a0a surfaces — the Geist dark ramp. The card is one
+       step off the page and the border is #262626, so the same border-carries-
+       the-elevation rule holds in dark, where shadows are invisible anyway. */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 93%;
+
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 93%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 93%;
+
+    --muted: 0 0% 10%;
+    /* #a1a1a1 on true black = 8.2:1. */
+    --muted-foreground: 0 0% 63%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 20%;
+
+    /* Inverted: near-white button, near-black label. */
+    --primary: 0 0% 93%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 93%;
+
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 93%;
+
+    --destructive: 358 75% 59%;
+    --destructive-foreground: 0 0% 100%;
+
+    --ring: 212 100% 55%;
+
+    /* Inverted: on a dark tint, readable status text is the LIGHT end. */
+    --present: 152 50% 45%;
+    --present-foreground: 0 0% 100%;
+    --present-muted: 152 40% 14%;
+    --present-ink: 152 50% 62%;
+
+    --absent: 358 70% 58%;
+    --absent-foreground: 0 0% 100%;
+    --absent-muted: 358 45% 16%;
+    --absent-ink: 358 80% 72%;
+
+    --late: 38 90% 55%;
+    --late-foreground: 0 0% 9%;
+    --late-muted: 38 50% 15%;
+    --late-ink: 38 90% 64%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    /* "cv11" gives Geist the single-storey a used across Vercel's own UI. */
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1, "cv11" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Geist is drawn tight; headings tighten further. Component-level
+     `tracking-*` utilities still override this baseline. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+
+  /* Date / time inputs — polish the native picker so it sits with the rest
+     of the design vocabulary. The default Chrome/Edge calendar indicator is
+     a heavy dark glyph; we tone it down to muted-foreground, give it a
+     pointer cursor, and lift opacity on hover. `color-scheme` tells the
+     browser to render the popup picker chrome in the right palette so
+     dark mode doesn't get a blinding white calendar. */
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="week"] {
+    color-scheme: light;
+  }
+  .dark input[type="date"],
+  .dark input[type="time"],
+  .dark input[type="datetime-local"],
+  .dark input[type="month"],
+  .dark input[type="week"] {
+    color-scheme: dark;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+  input[type="month"]::-webkit-calendar-picker-indicator,
+  input[type="week"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.55;
+    padding: 2px;
+    margin-right: -2px;
+    transition: opacity 150ms ease;
+    border-radius: 4px;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator:hover,
+  input[type="time"]::-webkit-calendar-picker-indicator:hover,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
+  input[type="month"]::-webkit-calendar-picker-indicator:hover,
+  input[type="week"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    background-color: hsl(var(--muted));
+  }
+  /* Hide the spin/clear buttons Firefox / WebKit may add on number-style
+     date fields — they collide visually with our Input padding. */
+  input[type="date"]::-webkit-inner-spin-button,
+  input[type="date"]::-webkit-clear-button,
+  input[type="time"]::-webkit-inner-spin-button,
+  input[type="time"]::-webkit-clear-button {
+    display: none;
+    -webkit-appearance: none;
+  }
+}
+
+@layer utilities {
+  /* Touch hit-area, without touching layout.
+   *
+   * A 32px icon button is fine with a mouse and a coin-flip with a thumb —
+   * Apple's floor is 44pt, Material's is 48dp. The naive fix is to make the
+   * button bigger, but that inflates every toolbar and table row on desktop for
+   * the sake of phones.
+   *
+   * So the *visual* size never changes; only the hit area grows, and only on a
+   * coarse pointer. The ::after is transparent and has no background, so nothing
+   * moves and nothing is drawn — a tap that lands within 44px of the control's
+   * centre is still attributed to the control, because a pseudo-element isn't a
+   * separate hit-test target from its originator.
+   *
+   * Requires `position: relative` on the host (the Button base sets it).
+   */
+  @media (pointer: coarse) {
+    .tap-target::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      min-width: 44px;
+      min-height: 44px;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  /* Employee initials chip. The component supplies only --av-h (the hue); the
+     lightnesses live here so the chip inverts with the theme — a pastel disc
+     tuned for a white page is a glowing blob on a near-black card.
+
+     Text sits at 24% in light: at the 32% it used to use, the yellow-green hues
+     measured 4.0:1 against their own tint and missed AA. */
+  .avatar-chip {
+    background-color: hsl(var(--av-h) 60% 92%);
+    color: hsl(var(--av-h) 60% 24%);
+  }
+  .dark .avatar-chip {
+    background-color: hsl(var(--av-h) 35% 18%);
+    color: hsl(var(--av-h) 70% 74%);
+  }
+
+  /* Figures — Geist Mono, fixed-width. Any number that sits in a column, or
+     that updates in place, wears this: proportional digits make a peso column
+     shimmer as the values change. */
+  .figure {
+    font-family: theme("fontFamily.mono");
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    letter-spacing: -0.01em;
+  }
+
+  /* Staggered page-load reveals */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-up {
+    animation: fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.25);
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.4);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Branded preloader — sliding indeterminate progress bar */
+  .brand-preloader-bar {
+    animation: brand-preloader-slide 1.4s ease-in-out infinite;
+  }
+
+  /* Notification bell ring — fires once when a guardian replies. Damped
+     ±18° swing in three diminishing oscillations, pivoting from the top
+     of the bell so it reads like a real handbell. */
+  @keyframes bell-ring {
+    0% {
+      transform: rotate(0);
+    }
+    15% {
+      transform: rotate(18deg);
+    }
+    30% {
+      transform: rotate(-15deg);
+    }
+    45% {
+      transform: rotate(12deg);
+    }
+    60% {
+      transform: rotate(-9deg);
+    }
+    75% {
+      transform: rotate(6deg);
+    }
+    90% {
+      transform: rotate(-3deg);
+    }
+    100% {
+      transform: rotate(0);
+    }
+  }
+  .animate-bell-ring {
+    transform-origin: top center;
+    animation: bell-ring 1.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1;
+  }
+
+  /* One-shot expanding ring on the unread badge — analogous to Tailwind's
+     `animate-ping` but plays exactly once instead of looping. */
+  @keyframes ping-once {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    75%,
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+  .animate-ping-once {
+    animation: ping-once 1s cubic-bezier(0, 0, 0.2, 1) 1;
+    animation-fill-mode: forwards;
+  }
+
+  /* Skip-link — visible only on keyboard focus */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 0.5rem;
+    z-index: 100;
+    transform: translateY(-150%);
+    transition: transform 150ms ease-out;
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+@keyframes brand-preloader-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/**
+ * Print: when a page marks a region with `data-print-root`, print ONLY that
+ * region — the app shell (sidebar, header, toolbars) drops away, so a payslip
+ * (or a whole batch of them) prints clean. The Payslips page uses this for its
+ * single and bulk "Print / PDF". The region is `hidden print:block` on screen,
+ * so it never shows until printing.
+ */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  [data-print-root],
+  [data-print-root] * {
+    visibility: visible;
+  }
+  [data-print-root] {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  /* Keep filled bands (net-pay, badges) legible on paper. */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
